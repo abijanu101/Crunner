@@ -1,0 +1,41 @@
+[
+    {
+        "name": "write_to_file",
+        "description": "Save text to a new file (overwrites if existing)",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_name": {
+                    "type": "string",
+                    "description": "Complete filepath relative to sandbox folder for example main.cpp, lib/LinkedList.hpp, lib/LinkedList.cpp, makefile, etc. (../ is restricted to avoid rewriting external files)"
+                },
+                "content": {
+                    "type": "string",
+                    "description": "The raw ASCII contents for the file to be made"
+                }
+            }
+        },
+        "required": ["file_name", "content"]
+    },
+
+    {
+        "name": "compile",
+        "description": "Call mingw32-make in the c++ directory",
+        "parameters": {}
+    },
+
+    {
+        "name": "execute",
+        "description": "Call './a.exe' with the CLI params provided",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "args": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of CLI arguments to pass along with ./a.exe"
+                }
+            }
+        }
+    }
+]
